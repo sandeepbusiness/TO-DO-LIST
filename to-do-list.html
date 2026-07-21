@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="todo.css">
+<h1>TO-DO LIST</h1>
+<input placeholder="Add a new task" id="new-task" >
+<input type="text" placeholder="Time" id="new_time">
+<button id="add_button" onclick="addTask()">Add Task</button>
+ <ul id="task-list">
+    
+ </ul>
+
+ <script>
+    var ul=document.getElementById("task-list");
+    var input=document.getElementById("new-task");
+    var time=document.getElementById("new_time")
+
+    function addTask()
+    {
+        var li=document.createElement("li");
+        li.innerHTML=`<span class="task">${input.value}</span> 
+                <span class="time">${time.value}</span> 
+                <button onclick="delete1(event)">Delete</button>`
+        
+        // input.value + " "  + time.value + 
+        // "<button  onclick='delete1(event)'>Delete</button>";
+        ul.appendChild(li);
+        input.value=""; 
+        time.value="";
+
+    }
+    function delete1(event)
+    {
+        event.target.parentElement.remove();
+    }
+    </script>
